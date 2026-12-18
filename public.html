@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vinyl Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/public.css">
+</head>
+<body>
+  <header class="public-header">
+    <a class="public-brand" href="public.html"><span class="brand-mark"></span><span>Vinyl Library</span></a>
+    <a class="login-link" href="index.html">Log in</a>
+  </header>
+
+  <main>
+    <section id="collectionView" class="collection-view">
+      <div class="collection-heading">
+        <div>
+          <p class="eyebrow">Favourite music</p>
+          <h1>Album collection</h1>
+        </div>
+        <div class="collection-controls">
+          <input id="publicSearch" class="public-search" type="search" placeholder="Search albums…" aria-label="Search albums">
+          <label class="control-field">Sort by
+            <select id="publicSort" aria-label="Sort albums">
+              <option value="default">Default</option>
+              <option value="newest">Newest first</option>
+              <option value="rating">Highest rated</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </label>
+          <label class="control-field">Publisher
+            <select id="publisherFilter" aria-label="Filter by publisher">
+              <option value="all">All publishers</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p id="albumCount" class="album-count" aria-live="polite">Showing 0 albums</p>
+      <div id="publicAlbums" class="public-grid"></div>
+    </section>
+
+    <section id="detailView" class="detail-view" hidden>
+      <button id="backButton" class="back-button" type="button">← Back to collection</button>
+      <article id="albumDetail"></article>
+    </section>
+  </main>
+
+  <footer class="public-footer">
+    <div class="footer-brand"><span class="brand-mark" aria-hidden="true"></span><span>Vinyl Library</span></div>
+    <p class="footer-tagline"><span class="footer-sparkle" aria-hidden="true">✦</span> Little records, lovely memories.</p>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>
